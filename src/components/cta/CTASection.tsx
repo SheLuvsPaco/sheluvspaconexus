@@ -57,18 +57,57 @@ const generateTimeSlots = (): TimeSlot[] => {
 const CalendarGrid: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
-  const [slots] = useState<TimeSlot[]>(generateTimeSlots());
+  const [mounted, setMounted] = useState(false);
+  const [slots, setSlots] = useState<TimeSlot[]>([]);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
   const [spotsRemaining, setSpotsRemaining] = useState(3);
 
   useEffect(() => {
+    setMounted(true);
+    setSlots(generateTimeSlots());
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
     // Countdown spots
     const interval = setInterval(() => {
       setSpotsRemaining((prev) => (prev > 1 ? prev - 1 : 3));
     }, 30000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [mounted]);
+
+  if (!mounted) {
+    return (
+      <motion.div
+        ref={ref}
+        initial={{ opacity: 0, y: 30 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="relative p-8 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10"
+      >
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <Calendar className="text-cyan-400" size={20} />
+            <span className="font-semibold text-white">Select a Time</span>
+          </div>
+          <div className="flex items-center gap-2 px-3 py-1 bg-emerald-500/20 rounded-full">
+            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+            <span className="text-xs font-mono text-emerald-400">Loading...</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-h-64 overflow-y-auto pr-2">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-12 bg-white/5 rounded-lg animate-pulse"
+            />
+          ))}
+        </div>
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div
