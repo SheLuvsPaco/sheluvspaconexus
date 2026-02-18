@@ -96,18 +96,20 @@ export const DeepSpaceEnvironment: React.FC = () => {
 
     if (hasError) return undefined;
 
+    const container = containerRef.current;
     const THREE = window.THREE;
     let animationFrameId: number;
     let renderer: any | null = null;
+    let scene: any | null = null; // Declare scene here to be accessible in cleanup
 
     try {
       // Clear previous canvas
-      while (containerRef.current.firstChild) {
-        containerRef.current.removeChild(containerRef.current.firstChild);
+      while (container.firstChild) {
+        container.removeChild(container.firstChild);
       }
 
       // Scene setup
-      const scene = new THREE.Scene();
+      scene = new THREE.Scene(); // Assign to the declared scene variable
       scene.fog = new THREE.FogExp2(0x000000, 0.03);
 
       // Camera setup

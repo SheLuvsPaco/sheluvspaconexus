@@ -57,7 +57,7 @@ export default function ContactPage() {
                         className="lg:col-span-2 space-y-4"
                     >
                         {[
-                            { icon: Mail, label: 'Email', value: 'hello@nexus-automation.com', sub: 'We reply within 4 hours' },
+                            { icon: Mail, label: 'Email', value: 'hello@sheluvspaco.com', sub: 'We reply within 4 hours' },
                             { icon: Clock, label: 'Response Time', value: 'Same day', sub: 'Usually within 2 hours' },
                             { icon: Calendar, label: 'Free Audit', value: '30-minute strategy call', sub: 'No commitment required' },
                         ].map((item, i) => (

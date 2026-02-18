@@ -137,8 +137,10 @@ export function ToastProvider({
 
   // Cleanup on unmount
   useEffect(() => {
+    // Capture ref value to avoid header warning
+    const timeouts = timeoutsRef.current;
     return () => {
-      timeoutsRef.current.forEach((timeout) => clearTimeout(timeout));
+      timeouts.forEach((timeout) => clearTimeout(timeout));
     };
   }, []);
 
@@ -211,13 +213,11 @@ function ToastContainer({ position }: { position: ToastPosition }) {
  * Toast Item
  */
 function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) => void }) {
-  const [isExiting, setIsExiting] = useState(false);
   const [pauseProgress, setPauseProgress] = useState(false);
 
-  const handleRemove = () => {
-    setIsExiting(true);
-    setTimeout(() => onRemove(toast.id), 300);
-  };
+  const handleRemove = useCallback(() => {
+    onRemove(toast.id);
+  }, [onRemove, toast.id]);
 
   // Keyboard handler
   useEffect(() => {
@@ -228,7 +228,7 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [toast.id]);
+  }, [handleRemove]);
 
   const type = toast.type ?? 'info';
   const duration = toast.duration ?? 5000;
@@ -239,6 +239,7 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
       role="alert"
       aria-live="assertive"
       aria-atomic="true"
+      layout
       className={cn(
         'pointer-events-auto relative min-w-[320px] max-w-md',
         'border backdrop-blur-xl rounded-lg p-4 shadow-xl',
@@ -313,27 +314,5 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
     </motion.div>
   );
 }
-
-/**
- * Convenience functions for common toast types
- */
-export const toast = {
-  success: (title: string, options?: Omit<ToastOptions, 'title' | 'type'>) => {
-    const context = useContext(ToastContext);
-    return context?.addToast({ ...options, title, type: 'success' });
-  },
-  error: (title: string, options?: Omit<ToastOptions, 'title' | 'type'>) => {
-    const context = useContext(ToastContext);
-    return context?.addToast({ ...options, title, type: 'error' });
-  },
-  warning: (title: string, options?: Omit<ToastOptions, 'title' | 'type'>) => {
-    const context = useContext(ToastContext);
-    return context?.addToast({ ...options, title, type: 'warning' });
-  },
-  info: (title: string, options?: Omit<ToastOptions, 'title' | 'type'>) => {
-    const context = useContext(ToastContext);
-    return context?.addToast({ ...options, title, type: 'info' });
-  },
-};
 
 export default ToastProvider;

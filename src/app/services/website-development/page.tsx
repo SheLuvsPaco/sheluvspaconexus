@@ -465,7 +465,7 @@ export default function WebsiteDevelopmentPage() {
                         transition={{ delay: 0.4, duration: 1, type: 'spring' }}
                         className="max-w-5xl mx-auto"
                     >
-                        <BrowserMockup url="nexus.dev/your-business">
+                        <BrowserMockup url="sheluvspaco.com/your-business">
                             <div className="grid grid-cols-1 md:grid-cols-2 min-h-[340px]">
                                 {/* Code Panel */}
                                 <motion.div

@@ -16,7 +16,7 @@ const cinzel = Cinzel({
 });
 
 export const metadata: Metadata = {
-  title: 'Nexus AI Automation | Automate Your B2B Business',
+  title: 'SheLuvsPaco AI | Automate Your B2B Business',
   description:
     'We\'ve helped 147+ B2B companies automate lead generation, customer support, and workflows. Book your strategy call today.',
   keywords: [
@@ -26,26 +26,26 @@ export const metadata: Metadata = {
     'business process automation',
     'AI consulting',
   ],
-  authors: [{ name: 'Nexus Automation' }],
+  authors: [{ name: 'SheLuvsPaco AI' }],
   openGraph: {
-    title: 'Nexus AI Automation | Automate Your B2B Business',
+    title: 'SheLuvsPaco AI | Automate Your B2B Business',
     description:
       'We\'ve helped 147+ B2B companies automate lead generation, customer support, and workflows.',
     type: 'website',
     url: 'https://sheluvspaco.com',
-    siteName: 'Nexus Automation',
+    siteName: 'SheLuvsPaco AI',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Nexus AI Automation',
+        alt: 'SheLuvsPaco AI',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nexus AI Automation | Automate Your B2B Business',
+    title: 'SheLuvsPaco AI | Automate Your B2B Business',
     description:
       'We\'ve helped 147+ B2B companies automate lead generation, customer support, and workflows.',
     images: ['/og-image.png'],

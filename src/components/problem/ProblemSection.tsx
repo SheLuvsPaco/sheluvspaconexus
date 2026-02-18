@@ -3,7 +3,7 @@
  *
  * A horizontal pipeline where particles (leads/tasks) flow through nodes.
  * Default "Nightmare" state: particles get stuck, turn red, churn away.
- * "Activate Nexus AI" toggle flips to "Dream" state: particles accelerate,
+ * "Activate SheLuvsPaco AI" toggle flips to "Dream" state: particles accelerate,
  * flow smoothly, reach "Closed Won".
  */
 
@@ -75,7 +75,7 @@ const ActivateToggle: React.FC<{ activated: boolean; onToggle: () => void }> = (
         transition={{ type: 'spring', stiffness: 500, damping: 30 }}
       />
     </div>
-    <span>{activated ? 'Nexus AI Active' : 'Activate Nexus AI'}</span>
+    <span>{activated ? 'SheLuvsPaco AI Active' : 'Activate SheLuvsPaco AI'}</span>
     <Zap size={14} className={activated ? 'text-accent' : 'text-red-400/50'} />
   </motion.button>
 );
@@ -173,7 +173,7 @@ const PipelineCanvas: React.FC<{ activated: boolean }> = ({ activated }) => {
 
       // ── Draw nodes ───────────────────────────────────────
       for (let i = 0; i < PIPELINE_NODES.length; i++) {
-        const node = PIPELINE_NODES[i];
+        const node = PIPELINE_NODES[i]!;
         const nx = startX + (node.xPercent / 100) * pipeWidth;
         const label = isMobile
           ? (isAct ? node.shortDream : node.shortNightmare)
@@ -216,14 +216,14 @@ const PipelineCanvas: React.FC<{ activated: boolean }> = ({ activated }) => {
       const MIN_SPACING = 3.5; // minimum gap between consecutive particles (in %)
 
       for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+        const p = particles[i]!;
 
         if (p.status === 'alive') {
           p.x += p.speed;
 
           // In activated mode, enforce spacing — no particle can pass the one ahead
           if (isAct && i > 0) {
-            const ahead = particles[i - 1];
+            const ahead = particles[i - 1]!;
             if (ahead && ahead.status === 'alive' && p.x > ahead.x - MIN_SPACING) {
               p.x = ahead.x - MIN_SPACING;
             }
@@ -232,7 +232,7 @@ const PipelineCanvas: React.FC<{ activated: boolean }> = ({ activated }) => {
           // Check if particle reaches a node (nightmare mode only)
           if (!isAct) {
             for (let ni = 1; ni < PIPELINE_NODES.length; ni++) {
-              const node = PIPELINE_NODES[ni];
+              const node = PIPELINE_NODES[ni]!;
               if (!node) continue;
               const nodeX = node.xPercent;
 

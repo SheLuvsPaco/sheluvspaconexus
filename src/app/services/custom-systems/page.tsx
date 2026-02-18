@@ -31,7 +31,7 @@ const SYSTEM_NODES = [
     { id: 'alerts', label: 'Alerts', icon: Bell, x: 85, y: 55 },
     { id: 'pipeline', label: 'Pipeline', icon: Workflow, x: 50, y: 75 },
     { id: 'api', label: 'API Layer', icon: Cable, x: 10, y: 65 },
-    { id: 'core', label: 'NEXUS', icon: Cpu, x: 48, y: 42 },
+    { id: 'core', label: 'SheLuvsPaco', icon: Cpu, x: 48, y: 42 },
 ];
 
 const SYSTEM_CONNECTIONS = [

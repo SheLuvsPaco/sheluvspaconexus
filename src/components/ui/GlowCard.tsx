@@ -2,7 +2,7 @@
 
 import { useRef, useState, useCallback } from 'react';
 
-interface GlowCardProps {
+export interface GlowCardProps {
   children: React.ReactNode;
   /** Additional className on the outer wrapper */
   className?: string;

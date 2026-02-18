@@ -14,17 +14,12 @@ import {
   ToggleSwitch,
   ProgressBar,
   CircularProgress,
-  SwipeCard,
   SwipeCardStack,
   ToastProvider,
   useToast,
-  toast,
-  TiltCard,
   TiltFeatureCard,
   TiltPricingCard,
   CardSkeleton,
-  TextSkeleton,
-  CircleSkeleton,
 } from '@/components/ui';
 import { CheckCircle2, Zap, Shield, Sparkles } from 'lucide-react';
 
@@ -278,15 +273,14 @@ function ShowcaseContent() {
             <div className="w-full max-w-md h-96">
               <SwipeCardStack
                 cards={cards}
-                onDismiss={(id, direction) => {
-                  const card = cards.find((c) => c.id === id);
+                onDismiss={(_, direction) => {
                   if (direction === 'right') {
-                    toast.success('Saved!');
+                    addToast({ title: 'Saved!', type: 'success' });
                   } else {
-                    toast.info('Dismissed');
+                    addToast({ title: 'Dismissed', type: 'info' });
                   }
                 }}
-                onEmpty={() => toast.info('No more cards')}
+                onEmpty={() => addToast({ title: 'No more cards', type: 'info' })}
               />
             </div>
           </div>
@@ -297,7 +291,9 @@ function ShowcaseContent() {
           <h2 className="text-3xl font-bold">Toast Notifications</h2>
           <div className="flex flex-wrap gap-4">
             <RippleButton
-              onClick={() => toast.success('Success message', {
+              onClick={() => addToast({
+                title: 'Success message',
+                type: 'success',
                 description: 'Your action was completed successfully.',
               })}
             >
@@ -305,7 +301,9 @@ function ShowcaseContent() {
             </RippleButton>
             <RippleButton
               variant="secondary"
-              onClick={() => toast.error('Error message', {
+              onClick={() => addToast({
+                title: 'Error message',
+                type: 'error',
                 description: 'Something went wrong. Please try again.',
               })}
             >
@@ -313,7 +311,9 @@ function ShowcaseContent() {
             </RippleButton>
             <RippleButton
               variant="secondary"
-              onClick={() => toast.warning('Warning message', {
+              onClick={() => addToast({
+                title: 'Warning message',
+                type: 'warning',
                 description: 'Are you sure you want to proceed?',
               })}
             >
@@ -321,7 +321,9 @@ function ShowcaseContent() {
             </RippleButton>
             <RippleButton
               variant="secondary"
-              onClick={() => toast.info('Info message', {
+              onClick={() => addToast({
+                title: 'Info message',
+                type: 'info',
                 description: 'Here is some additional information.',
               })}
             >

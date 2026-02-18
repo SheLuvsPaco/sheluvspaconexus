@@ -47,7 +47,7 @@ export default function ScrambleText({
                 setDisplayText(() => {
                     return text
                         .split('')
-                        .map((char, index) => {
+                        .map((_char, index) => {
                             if (index < iteration / 3) {
                                 return text[index];
                             }

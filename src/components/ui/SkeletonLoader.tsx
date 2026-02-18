@@ -28,6 +28,8 @@ export interface SkeletonProps {
   backgroundColor?: string;
   /** Highlight color - defaults to white/20 */
   highlightColor?: string;
+  /** Inline styles */
+  style?: React.CSSProperties;
 }
 
 const BASE_VARIANT = {
@@ -49,7 +51,7 @@ export function Skeleton({
   animate = true,
   duration = 1500,
   backgroundColor = 'rgba(255, 255, 255, 0.1)',
-  highlightColor = 'rgba(255, 255, 255, 0.2)',
+  ...props
 }: SkeletonProps) {
   const shouldAnimate = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -58,7 +60,8 @@ export function Skeleton({
       className={cn('rounded', className)}
       style={{
         backgroundColor,
-      }}
+        ...props.style,
+      } as any}
       {...(shouldAnimate && {
         ...BASE_VARIANT,
         transition: {

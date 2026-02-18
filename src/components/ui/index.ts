@@ -19,7 +19,7 @@ export type { SwipeCardProps, SwipeCardStackProps } from './SwipeCard';
 
 // Feedback Components
 export {
-  SkeletonLoader as Skeleton,
+  Skeleton,
   CardSkeleton,
   TextSkeleton,
   CircleSkeleton,
@@ -38,7 +38,7 @@ export type { ProgressBarProps, CircularProgressProps } from './ProgressBar';
 export {
   ToastProvider,
   useToast,
-  toast,
+
 } from './Toast';
 export type {
   ToastProviderProps,

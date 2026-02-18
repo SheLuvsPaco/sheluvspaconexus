@@ -18,6 +18,7 @@
 import React, { useRef, useState, useCallback } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { cn } from '@/lib/utils/cn';
+import type { MotionStyle } from 'framer-motion';
 
 export interface TiltCardProps {
   /** Card content */
@@ -62,7 +63,7 @@ export function TiltCard({
 
   const prefersReducedMotion = useRef(
     typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ).current;
 
   // Spring configuration for smooth movement
@@ -111,7 +112,7 @@ export function TiltCard({
       style={{
         perspective: 1000,
         transformStyle: 'preserve-3d',
-        ...style,
+        ...(style as MotionStyle),
       }}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
@@ -148,12 +149,12 @@ export function TiltCard({
           <motion.div
             className="absolute inset-0 pointer-events-none rounded-lg mix-blend-overlay"
             style={{
-              background: 'radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.3), transparent 60%)',
+              background: 'radial-gradient(...)',
               opacity: isHovered ? glareOpacity : 0,
               borderRadius,
               '--mouse-x': glareX,
               '--mouse-y': glareY,
-            } as React.CSSProperties}
+            } as unknown as MotionStyle}
             transition={{ opacity: { duration: 0.2 } }}
           />
         )}

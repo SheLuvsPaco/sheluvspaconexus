@@ -15,10 +15,10 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '@/lib/utils/cn';
 
-export interface RippleButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface RippleButtonProps extends HTMLMotionProps<"button"> {
   /** Ripple color - defaults to acid lime */
   rippleColor?: string;
   /** Ripple opacity - defaults to 0.3 */
@@ -31,6 +31,8 @@ export interface RippleButtonProps extends React.ButtonHTMLAttributes<HTMLButton
   fullWidth?: boolean;
   /** Show loading state */
   loading?: boolean;
+  /** Button content */
+  children: React.ReactNode;
 }
 
 interface Ripple {
@@ -125,6 +127,7 @@ export function RippleButton({
           key={ripple.id}
           className="absolute rounded-full pointer-events-none animate-ripple"
           style={{
+            ...(props.style as any), // Cast style prop to any to fix type compatibility issue
             left: ripple.x,
             top: ripple.y,
             width: '0',

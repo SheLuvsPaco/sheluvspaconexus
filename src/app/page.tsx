@@ -1,5 +1,5 @@
 /**
- * Home Page - Nexus AI Automation Agency
+ * Home Page - SheLuvsPaco AI
  *
  * Complete landing page with all sections:
  * 1. Hero (Fear-Urgency variant)

@@ -400,9 +400,9 @@ export default function SalesPipelinePage() {
                         {/* Text/Context */}
                         <div className="space-y-8">
                             <p className="text-lg text-white/60 leading-relaxed">
-                                Manual pipelines are unpredictable. You never know if you'll hit your numbers.
+                                Manual pipelines are unpredictable. You never know if you&apos;ll hit your numbers.
                                 Automated pipelines are engineered machines. They produce consistent, scalable results
-                                that don't depend on how much coffee your sales team had today.
+                                that don&apos;t depend on how much coffee your sales team had today.
                             </p>
                             <div className="grid grid-cols-2 gap-6">
                                 <div className="p-4 rounded-xl bg-red-500/5 border border-red-500/10">
@@ -468,7 +468,7 @@ export default function SalesPipelinePage() {
                         <span className="text-teal-400">Are you?</span>
                     </h2>
                     <p className="text-xl text-white/50 mb-12 max-w-2xl mx-auto">
-                        Get a free pipeline audit. We'll show you exactly where you're
+                        Get a free pipeline audit. We&apos;ll show you exactly where you&apos;re
                         losing leads and how to fix it — in 30 minutes or less.
                     </p>
 

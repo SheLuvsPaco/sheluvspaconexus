@@ -1,7 +1,7 @@
 /**
  * Global Styles
  *
- * Base styles for the Nexus AI Automation Agency website.
+ * Base styles for the SheLuvsPaco AI website.
  */
 
 /* ── Gradient System Tokens ─────────────────────────────────── */
@@ -138,7 +138,10 @@
     @apply transition-colors duration-200;
   }
 
-  html, body { overflow-x: hidden; }
+  html,
+  body {
+    overflow-x: hidden;
+  }
 }
 
 @layer components {

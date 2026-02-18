@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight, Zap } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { AmbientGlow, GlowBlob } from '@/components/ui/AmbientGlow';
 
 const PRICING_BLOBS: GlowBlob[] = [

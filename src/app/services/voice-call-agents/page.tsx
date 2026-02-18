@@ -337,7 +337,7 @@ export default function VoiceAgentsPage() {
                             <p className="text-white/50 text-lg leading-relaxed mb-8">
                                 63% of calls go unanswered. 80% of callers hang up on voicemail.
                                 Every missed ring is revenue bleeding out of your business.
-                                Humans can't scale. They sleep, they eat, they burn out.
+                                Humans can&apos;t scale. They sleep, they eat, they burn out.
                             </p>
 
                             <div className="space-y-4">

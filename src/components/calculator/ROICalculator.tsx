@@ -98,13 +98,13 @@ const calculateROI = (
   const weeksPerYear = 52;
   const hoursPerFTE = 2080;
   const automationRate = 0.8; // 80% automation assumption
-  const nexusCost = teamSize * 500 * 12; // Estimated annual cost
+  const automationCost = teamSize * 500 * 12; // Estimated annual cost
 
   const annualCost = teamSize * hoursLost * hourlyCost * weeksPerYear;
   const hoursLostYearly = teamSize * hoursLost * weeksPerYear;
   const fteEquivalent = hoursLostYearly / hoursPerFTE;
   const potentialSavings = annualCost * automationRate;
-  const roiMultiplier = potentialSavings / nexusCost;
+  const roiMultiplier = potentialSavings / automationCost;
   const hoursReclaimed = hoursLostYearly * automationRate;
 
   return {
@@ -476,7 +476,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
                   )}
                   aria-pressed={viewMode === 'gain'}
                 >
-                  With Nexus AI
+                  With SheLuvsPaco AI
                 </button>
               </div>
             )}
@@ -575,7 +575,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
                 >
                   <h3 className="text-xl font-bold text-emerald-400 flex items-center gap-2">
                     <TrendingUp size={20} aria-hidden="true" />
-                    With Nexus Automation
+                    With SheLuvsPaco AI
                   </h3>
 
                   <ResultCard

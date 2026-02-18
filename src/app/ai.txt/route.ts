@@ -1,7 +1,7 @@
 /**
  * /ai.txt Endpoint — AI-Optimized Content
  *
- * Serves all Nexus AI Automation website content as clean, structured
+ * Serves all SheLuvsPaco AI website content as clean, structured
  * Markdown for AI crawlers and LLMs (ChatGPT, Claude, Perplexity, etc.).
  *
  * Content-Type: text/plain (NOT text/markdown — AI crawlers expect plain text)
@@ -9,18 +9,18 @@
  */
 
 export async function GET() {
-    const content = `# Nexus AI Automation
+    const content = `# SheLuvsPaco AI
 
-Last Updated: 2026-02-14
+Last Updated: 2026-02-18
 URL: https://sheluvspaco.com
 
 ---
 
 ## About
 
-Nexus AI Automation is a B2B automation agency that helps businesses run on autopilot using custom AI agents. The company has helped 147+ businesses automate lead generation, customer support, and internal workflows. Nexus Automation builds, deploys, and continuously optimizes AI-powered systems that operate 24/7, allowing teams to focus on growth while the technology handles repetitive operations.
+SheLuvsPaco AI is a B2B automation agency that helps businesses run on autopilot using custom AI agents. The company has helped 147+ businesses automate lead generation, customer support, and internal workflows. SheLuvsPaco AI builds, deploys, and continuously optimizes AI-powered systems that operate 24/7, allowing teams to focus on growth while the technology handles repetitive operations.
 
-Founded with the mission of eliminating manual busywork from modern businesses, Nexus Automation specializes in connecting CRMs, email platforms, project management tools, and customer-facing channels into one fluid, autonomous system. The company is based in San Francisco, CA.
+Founded with the mission of eliminating manual busywork from modern businesses, SheLuvsPaco AI specializes in connecting CRMs, email platforms, project management tools, and customer-facing channels into one fluid, autonomous system. The company is based in San Francisco, CA.
 
 ---
 
@@ -35,7 +35,7 @@ Founded with the mission of eliminating manual busywork from modern businesses, 
 
 ## Services
 
-Nexus Automation offers four core AI-powered modules, each designed to address a specific operational challenge:
+SheLuvsPaco AI offers four core AI-powered modules, each designed to address a specific operational challenge:
 
 ### Lead Qualification AI
 
@@ -83,11 +83,11 @@ Generate comprehensive business reports in seconds, not hours. Provides real-tim
 
 ## How It Works
 
-Nexus Automation follows a three-step deployment protocol to deliver full automation:
+SheLuvsPaco AI follows a three-step deployment protocol to deliver full automation:
 
 ### Step 1: System Audit (48 hours)
 
-Nexus maps every workflow, bottleneck, and revenue leak in the client's business using data — no assumptions. Deliverables include process mapping, cost analysis, and ROI projection.
+SheLuvsPaco AI maps every workflow, bottleneck, and revenue leak in the client's business using data — no assumptions. Deliverables include process mapping, cost analysis, and ROI projection.
 
 ### Step 2: Deploy Agents (2 weeks)
 
@@ -101,7 +101,7 @@ Continuous monitoring, optimization, and expansion. The AI workforce grows with 
 
 ## ROI Calculator
 
-Nexus Automation provides an interactive ROI Calculator on the website that helps businesses estimate their potential savings. The calculator takes three inputs:
+SheLuvsPaco AI provides an interactive ROI Calculator on the website that helps businesses estimate their potential savings. The calculator takes three inputs:
 
 - **Team members doing repetitive work** (range: 1–100)
 - **Hours spent on manual tasks per person per week** (range: 1–40 hours)
@@ -111,7 +111,7 @@ The calculator uses an 80% automation rate assumption to project annual cost sav
 
 ---
 
-## The Problem Nexus Solves
+## The Problem SheLuvsPaco AI Solves
 
 Businesses lose an estimated $3,050 per day to manual operations. Common pain points include:
 
@@ -162,11 +162,11 @@ Businesses lose an estimated $3,050 per day to manual operations. Common pain po
 
 ### How quickly can we see results?
 
-Most clients see measurable improvements within the first 2 weeks. Nexus AI agents start learning workflows immediately and optimize continuously. Full ROI typically materializes within 30–60 days.
+Most clients see measurable improvements within the first 2 weeks. SheLuvsPaco AI agents start learning workflows immediately and optimize continuously. Full ROI typically materializes within 30–60 days.
 
 ### Will this integrate with our existing tools?
 
-Yes. Nexus integrates with 200+ tools including Salesforce, HubSpot, Slack, Google Workspace, Notion, and most CRMs. If a tool has an API, Nexus can connect it.
+Yes. SheLuvsPaco AI integrates with 200+ tools including Salesforce, HubSpot, Slack, Google Workspace, Notion, and most CRMs. If a tool has an API, we can connect it.
 
 ### What happens to our existing team?
 
@@ -174,15 +174,15 @@ Automation does not replace teams — it amplifies them. Team members shift from
 
 ### How secure is our data?
 
-Nexus is SOC2 compliant with end-to-end encryption. Client data never leaves the client's infrastructure. Nexus operates under strict NDAs and can accommodate custom security requirements for enterprise clients.
+SheLuvsPaco AI is SOC2 compliant with end-to-end encryption. Client data never leaves the client's infrastructure. We operate under strict NDAs and can accommodate custom security requirements for enterprise clients.
 
 ### What if we're not satisfied?
 
-Nexus offers a 30-day performance guarantee. If measurable improvements are not seen within the first month, the investment is refunded with no questions asked.
+SheLuvsPaco AI offers a 30-day performance guarantee. If measurable improvements are not seen within the first month, the investment is refunded with no questions asked.
 
 ### Do we need technical expertise to get started?
 
-No. Nexus handles everything from audit to deployment to optimization. Teams receive a simple dashboard and training session. If a team can use email, they can use the Nexus system.
+No. SheLuvsPaco AI handles everything from audit to deployment to optimization. Teams receive a simple dashboard and training session. If a team can use email, they can use the SheLuvsPaco AI system.
 
 ---
 
@@ -198,7 +198,7 @@ No. Nexus handles everything from audit to deployment to optimization. Teams rec
 
 ## Get Started
 
-Book a 15-minute system audit. Nexus will show exactly how much a business is losing to manual operations and how to fix it. The audit is free, requires no commitment, and delivers results within 48 hours.
+Book a 15-minute system audit. SheLuvsPaco AI will show exactly how much a business is losing to manual operations and how to fix it. The audit is free, requires no commitment, and delivers results within 48 hours.
 
 ---
 
@@ -213,7 +213,7 @@ Book a 15-minute system audit. Nexus will show exactly how much a business is lo
 
 ---
 
-© 2026 Nexus Automation. All rights reserved.
+© 2026 SheLuvsPaco AI. All rights reserved.
 `;
 
     return new Response(content, {

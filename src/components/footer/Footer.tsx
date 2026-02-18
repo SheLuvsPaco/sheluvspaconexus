@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
           >
             <div className="mb-6">
               <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 tracking-tighter font-mono">
-                NEXUS_
+                SHELUVSPACO_
               </h2>
               <p className="text-xs sm:text-sm text-white/30 max-w-sm leading-relaxed">
                 AI automation that runs your business 24/7.
@@ -84,11 +84,11 @@ export const Footer: React.FC = () => {
             {/* Contact */}
             <div className="space-y-3 mb-6">
               <a
-                href="mailto:hello@nexus-automation.com"
+                href="mailto:hello@sheluvspaco.com"
                 className="flex items-center gap-3 text-sm text-white/30 hover:text-accent transition-colors duration-300"
               >
                 <Mail size={14} />
-                <span className="font-mono">hello@nexus-automation.com</span>
+                <span className="font-mono">hello@sheluvspaco.com</span>
               </a>
               <div className="flex items-center gap-3 text-sm text-white/30">
                 <MapPin size={14} />
@@ -144,7 +144,7 @@ export const Footer: React.FC = () => {
         {/* Bottom */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[10px] sm:text-xs text-white/15 font-mono text-center sm:text-left">
-            © {new Date().getFullYear()} Nexus Automation. All rights reserved.
+            © {new Date().getFullYear()} SheLuvsPaco AI. All rights reserved.
           </p>
           <p className="text-[10px] sm:text-xs text-white/15 font-mono text-center sm:text-right">
             Built for scaling businesses.

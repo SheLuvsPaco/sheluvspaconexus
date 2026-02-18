@@ -15,7 +15,7 @@
 
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import { motion, useMotionValue, useTransform, PanInfo } from 'framer-motion';
 import { cn } from '@/lib/utils/cn';
 import { X } from 'lucide-react';
@@ -211,6 +211,8 @@ export function SwipeCardStack({
 
   const handleDismiss = (direction: 'left' | 'right') => {
     const dismissedCard = cards[activeIndex];
+    if (!dismissedCard) return;
+
     onDismiss?.(dismissedCard.id, direction);
 
     if (activeIndex < cards.length - 1) {
