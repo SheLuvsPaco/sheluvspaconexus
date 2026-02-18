@@ -1,332 +1,432 @@
-/**
- * Features / Services Section
- *
- * Bento-grid layout with:
- * - Benefit-first copy
- * - Interactive glassmorphism cards
- * - Live preview demos
- * - Framer Motion entrance animations
- */
-
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
-import {
-  Cpu,
-  Users,
-  BarChart3,
-  MessageSquare,
-  Zap,
-  ArrowRight,
-  Play,
-  TrendingUp,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { AmbientGlow, GlowBlob } from '@/components/ui/AmbientGlow';
+import ElectricBorder from '@/components/ui/ElectricBorder';
 
-/**
- * Feature interface
- */
-interface Feature {
-  id: string;
-  icon: React.ElementType;
-  title: string;
-  benefit: string;
-  description: string;
-  metric: string;
-  color: string;
-  size: 'small' | 'medium' | 'large';
-  position: { row: number; col: number; rowSpan: number; colSpan: number };
-}
-
-const FEATURES: Feature[] = [
+const FEATURES_BLOBS: GlowBlob[] = [
   {
-    id: 'workflow',
-    icon: Cpu,
-    title: 'Workflow Automation',
-    benefit: 'Save 15+ hours daily',
-    description: 'Connect your CRM, email, and project management into one fluid system. Eliminate manual data entry and repetitive tasks.',
-    metric: '15hrs/day saved',
-    color: 'cyan',
-    size: 'large',
-    position: { row: 0, col: 0, rowSpan: 2, colSpan: 2 },
+    color: 'var(--glow-green-primary)',
+    size: '700px',
+    initialX: '5%',
+    initialY: '20%',
+    blur: 100,
+    opacity: 0.20,
+    duration: 15,
+    xDrift: [0, 70, -50, 25, 0],
+    yDrift: [0, -55, 65, -20, 0],
   },
   {
-    id: 'acquisition',
-    icon: Users,
-    title: 'Client Acquisition AI',
-    benefit: '+45% more qualified leads',
-    description: 'AI agents research, write, and book meetings 24/7. Never miss a lead while you sleep.',
-    metric: '+45% responses',
-    color: 'emerald',
-    size: 'medium',
-    position: { row: 0, col: 2, rowSpan: 1, colSpan: 1 },
-  },
-  {
-    id: 'support',
-    icon: MessageSquare,
-    title: 'AI Customer Support',
-    benefit: '87% faster response time',
-    description: 'Handle 1,000+ customer queries simultaneously with human-level accuracy.',
-    metric: '87% faster',
-    color: 'blue',
-    size: 'medium',
-    position: { row: 1, col: 2, rowSpan: 1, colSpan: 1 },
-  },
-  {
-    id: 'forecasting',
-    icon: BarChart3,
-    title: 'Revenue Forecasting',
-    benefit: '94% prediction accuracy',
-    description: 'Predict future cash flow and identify growth opportunities before competitors.',
-    metric: '94% accuracy',
-    color: 'purple',
-    size: 'medium',
-    position: { row: 0, col: 3, rowSpan: 1, colSpan: 1 },
-  },
-  {
-    id: 'reporting',
-    icon: TrendingUp,
-    title: 'Automated Reporting',
-    benefit: 'Real-time insights',
-    description: 'Generate comprehensive reports in seconds, not hours. Always know your numbers.',
-    metric: 'Instant reports',
-    color: 'orange',
-    size: 'small',
-    position: { row: 1, col: 3, rowSpan: 1, colSpan: 1 },
+    color: 'var(--glow-green-deep)',
+    size: '600px',
+    initialX: '65%',
+    initialY: '50%',
+    blur: 90,
+    opacity: 0.14,
+    duration: 19,
+    xDrift: [0, -80, 45, -30, 0],
+    yDrift: [0, 55, -40, 20, 0],
   },
 ];
 
-const colorMap = {
-  cyan: {
-    bg: 'bg-cyan-500/20',
-    border: 'border-cyan-500/30',
-    text: 'text-cyan-400',
-    glow: 'shadow-[0_0_40px_rgba(0,245,255,0.3)]',
+interface Feature {
+  id: string;
+  title: string;
+  step: string;
+  benefit: string;
+  description: string;
+  metric: string;
+}
+
+/* ── Left-column services (logical progression) ───────────── */
+const STEP_FEATURES: Feature[] = [
+  {
+    id: '01',
+    title: 'Website_Development',
+    step: 'Step 1',
+    benefit: 'Built to convert, not just look good',
+    description: 'High-performance websites engineered with conversion science. Every element designed to turn visitors into customers.',
+    metric: '+180% CVR',
   },
-  emerald: {
-    bg: 'bg-emerald-500/20',
-    border: 'border-emerald-500/30',
-    text: 'text-emerald-400',
-    glow: 'shadow-[0_0_40px_rgba(16,185,129,0.3)]',
+  {
+    id: '02',
+    title: 'Voice_Call_Agents',
+    step: 'Step 2',
+    benefit: 'Bookings on autopilot',
+    description: 'Fully autonomous AI voice agents that book appointments, run confirmation calls, and handle inquiries — 24/7, no human needed.',
+    metric: '24/7 Live',
   },
-  blue: {
-    bg: 'bg-blue-500/20',
-    border: 'border-blue-500/30',
-    text: 'text-blue-400',
-    glow: 'shadow-[0_0_40px_rgba(59,130,246,0.3)]',
+  {
+    id: '03',
+    title: 'Sales_Pipeline',
+    step: 'Step 3',
+    benefit: 'Never lose a lead again',
+    description: 'Automated confirmation sequences, no-show reduction, and cold lead reactivation. Your pipeline stays full while you focus on closing.',
+    metric: '+62% Show Rate',
   },
-  purple: {
-    bg: 'bg-purple-500/20',
-    border: 'border-purple-500/30',
-    text: 'text-purple-400',
-    glow: 'shadow-[0_0_40px_rgba(168,85,247,0.3)]',
-  },
-  orange: {
-    bg: 'bg-orange-500/20',
-    border: 'border-orange-500/30',
-    text: 'text-orange-400',
-    glow: 'shadow-[0_0_40px_rgba(249,115,22,0.3)]',
-  },
+];
+
+/* ── Custom Systems (right column — hero card) ────────────── */
+const CUSTOM_FEATURE = {
+  id: '04',
+  title: 'Custom_Systems',
+  benefit: 'Your entire operation, automated end-to-end',
+  description:
+    'Every business runs differently. That\'s why we don\'t do templates. We architect bespoke automation systems around your exact workflows — from lead intake to fulfillment. CRM integrations, internal dashboards, notification engines, and multi-step pipelines — all wired together into one intelligent system that scales with you.',
+  metric: 'End-to-End',
 };
 
-/**
- * Feature Card Component
- */
-const FeatureCard: React.FC<{
-  feature: Feature;
-  index: number;
-}> = ({ feature, index }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
-  const [isHovered, setIsHovered] = useState(false);
-  const Icon = feature.icon;
-  const colors = colorMap[feature.color as keyof typeof colorMap];
+/* ── Step Card (left column) ──────────────────────────────── */
+import Link from 'next/link';
 
-  return (
+const StepCard: React.FC<{ feature: Feature; index: number }> = ({
+  feature,
+  index,
+}) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Determine link based on ID. 
+  // 01 -> website-development
+  // 02 -> voice-call-agents
+  // 03 -> sales-pipeline
+
+  const getHref = (id: string) => {
+    switch (id) {
+      case '01': return '/services/website-development';
+      case '02': return '/services/voice-call-agents';
+      case '03': return '/services/sales-pipeline';
+      default: return '#';
+    }
+  };
+
+  const href = getHref(feature.id);
+  const isLinkActive = href !== '#';
+
+  const Content = (
     <motion.div
-      ref={ref}
-      className={`
-        relative p-8 rounded-3xl
-        bg-gradient-to-br from-white/10 to-white/5
-        backdrop-blur-xl border border-white/10
-        overflow-hidden
-        transition-all duration-500
-        ${isHovered ? `${colors.glow} ${colors.border} border-${feature.color}-500/50` : ''}
-      `}
-      style={{
-        gridRow: `${feature.position.row + 1} / span ${feature.position.rowSpan}`,
-        gridColumn: `${feature.position.col + 1} / span ${feature.position.colSpan}`,
-      }}
-      initial={{ opacity: 0, y: 50, scale: 0.95 }}
-      animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-      transition={{
-        delay: index * 0.1,
-        duration: 0.6,
-        ease: [0.215, 0.61, 0.355, 1],
-      }}
+      id={feature.title.toLowerCase().replace(/_/g, '-')}
+      initial={{ opacity: 0, x: -30 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ delay: index * 0.15, duration: 0.6 }}
+      className={`relative cursor-default group scroll-mt-32 ${isLinkActive ? 'cursor-pointer' : ''}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Animated background */}
-      <motion.div
-        className={`absolute inset-0 ${colors.bg} opacity-0 transition-opacity duration-500`}
-        animate={{ opacity: isHovered ? 1 : 0 }}
-      />
+      <div
+        className={`
+          relative h-full p-6 md:p-8
+          border border-white/[0.08]
+          bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-transparent
+          backdrop-blur-sm
+          transition-all duration-700 ease-out
+          ${isHovered ? 'border-white/[0.18] bg-white/[0.08] shadow-[0_0_60px_rgba(14,165,233,0.06)]' : ''}
+        `}
+      >
+        {/* Ambient shimmer */}
+        <div
+          className="absolute inset-0 opacity-30 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%)',
+            backgroundSize: '200% 200%',
+            animation: 'shimmer 6s ease-in-out infinite',
+          }}
+        />
 
-      {/* Content */}
-      <div className="relative z-10 h-full flex flex-col">
-        {/* Icon */}
+        {/* Liquid sweep on hover */}
         <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(105deg, transparent 30%, rgba(14,165,233,0.06) 45%, rgba(255,255,255,0.08) 50%, rgba(14,165,233,0.04) 55%, transparent 70%)',
+            backgroundSize: '300% 100%',
+          }}
+          animate={
+            isHovered
+              ? { backgroundPosition: ['200% 0%', '-100% 0%'] }
+              : { backgroundPosition: '200% 0%' }
+          }
+          transition={{ duration: 1.2, ease: 'easeInOut' }}
+        />
+
+        {/* Refraction edge */}
+        <div
           className={`
-            w-16 h-16 rounded-2xl ${colors.bg} ${colors.text}
-            flex items-center justify-center mb-6
-            transition-transform duration-300
+            absolute -top-1 -left-1 w-24 h-24 rounded-full blur-[50px]
+            transition-opacity duration-700
+            ${isHovered ? 'opacity-60' : 'opacity-20'}
           `}
-          animate={isHovered ? { scale: 1.1, rotate: 5 } : { scale: 1, rotate: 0 }}
-        >
-          <Icon size={32} />
-        </motion.div>
+          style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.15), transparent 70%)' }}
+        />
 
-        {/* Title */}
-        <h3 className="text-2xl font-bold text-white mb-2">{feature.title}</h3>
+        {/* Content */}
+        <div className="relative z-10">
+          {/* Step badge + Title */}
+          <div className="flex items-center gap-3 mb-3">
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-accent/30 text-accent/70 uppercase tracking-wider">
+              {feature.step}
+            </span>
+            <h3 className="font-mono text-sm text-white/50 group-hover:text-white/70 transition-colors duration-500 uppercase tracking-wider">
+              {feature.title}
+            </h3>
+          </div>
 
-        {/* Benefit */}
-        <div className={`inline-flex items-center gap-2 ${colors.text} font-semibold mb-4`}>
-          <TrendingUp size={16} />
-          {feature.benefit}
+          {/* Benefit */}
+          <motion.h4
+            className="font-bold text-white text-xl md:text-2xl mb-3 tracking-tight"
+            animate={isHovered ? { x: 4 } : { x: 0 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+          >
+            {feature.benefit}
+          </motion.h4>
+
+          {/* Description */}
+          <p className="text-base text-white/55 group-hover:text-white/70 transition-colors duration-500 leading-relaxed">
+            {feature.description}
+          </p>
+
+          {/* Bottom — metric + arrow */}
+          <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06] group-hover:border-accent/20 transition-colors duration-500">
+            <span className="font-mono text-sm text-accent/60 group-hover:text-accent transition-colors duration-500">
+              Impact: {feature.metric}
+            </span>
+            <motion.div
+              animate={isHovered ? { x: 4, y: -4, scale: 1.15 } : { x: 0, y: 0, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+            >
+              <ArrowUpRight
+                size={14}
+                className="text-white/15 group-hover:text-accent transition-colors duration-500"
+              />
+            </motion.div>
+          </div>
         </div>
-
-        {/* Description */}
-        <p className="text-gray-400 mb-6 flex-grow">{feature.description}</p>
-
-        {/* Metric */}
-        <div className={`
-          inline-flex items-center gap-2 px-4 py-2 rounded-lg
-          ${colors.bg} ${colors.text}
-        `}>
-          <Zap size={16} />
-          <span className="font-semibold">{feature.metric}</span>
-        </div>
-
-        {/* CTA Arrow */}
-        <motion.div
-          className="absolute top-8 right-8"
-          animate={isHovered ? { x: 5 } : { x: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          <ArrowRight className={`${colors.text}`} size={20} />
-        </motion.div>
       </div>
     </motion.div>
   );
+
+  if (isLinkActive) {
+    return <Link href={href} className="block h-full">{Content}</Link>;
+  }
+
+  return Content;
 };
 
-/**
- * Main Features Section Component
- */
-export const FeaturesSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
+/* ── Connecting line between step cards ───────────────────── */
+const FlowConnector: React.FC<{ index: number }> = ({ index }) => (
+  <motion.div
+    initial={{ opacity: 0 }}
+    whileInView={{ opacity: 1 }}
+    viewport={{ once: true }}
+    transition={{ delay: 0.3 + index * 0.15, duration: 0.6 }}
+    className="flex items-center justify-center h-10 relative"
+  >
+    {/* Vertical pulse line */}
+    <div className="relative w-px h-full">
+      {/* Static line */}
+      <div className="absolute inset-0 bg-gradient-to-b from-accent/30 via-accent/15 to-accent/30" />
+      {/* Animated pulse traveling down */}
+      <motion.div
+        className="absolute w-px"
+        style={{
+          height: '8px',
+          background: 'linear-gradient(to bottom, transparent, var(--accent), transparent)',
+          boxShadow: '0 0 8px var(--accent)',
+        }}
+        animate={{ top: ['-8px', '100%'] }}
+        transition={{
+          duration: 1.2,
+          repeat: Infinity,
+          ease: 'linear',
+          delay: index * 0.4,
+        }}
+      />
+    </div>
+    {/* Small dot at the junction */}
+    <motion.div
+      className="absolute w-1.5 h-1.5 rounded-full bg-accent/50"
+      animate={{ scale: [1, 1.4, 1], opacity: [0.5, 1, 0.5] }}
+      transition={{ duration: 2, repeat: Infinity, delay: index * 0.3 }}
+    />
+  </motion.div>
+);
 
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+/* ── Section ───────────────────────────────────────────────── */
+export const FeaturesSection: React.FC = () => {
+  const [isCustomHovered, setIsCustomHovered] = useState(false);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full py-32 bg-black overflow-hidden"
-      aria-label="Features and services"
-    >
-      {/* Animated background */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,245,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,245,255,0.02)_1px,transparent_1px)] bg-[size:80px_80px]" />
+    <section className="relative w-full bg-black overflow-hidden border-t border-white/10" aria-label="Features">
+      {/* Ambient green glow */}
+      <AmbientGlow blobs={FEATURES_BLOBS} />
+      {/* Shimmer keyframes */}
+      <style jsx>{`
+        @keyframes shimmer {
+          0%, 100% { background-position: 200% 200%; }
+          50% { background-position: -50% -50%; }
+        }
+      `}</style>
 
-        {/* Floating orbs */}
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-[150px]"
-          animate={{
-            x: [0, 100, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-[150px]"
-          animate={{
-            x: [0, -80, 0],
-            y: [0, -60, 0],
-          }}
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-      </div>
-
-      <motion.div style={{ opacity }} className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-12 sm:mb-20"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/20 rounded-full mb-6">
-            <Zap size={16} className="text-cyan-400" />
-            <span className="text-sm font-semibold text-cyan-400">Powered by AI</span>
-          </div>
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-            One System.
+          <span className="text-xs font-mono text-white/30 uppercase tracking-widest block mb-6">
+            System_Modules
+          </span>
+          <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tighter">
+            Services
             <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
-              Infinite Possibilities.
-            </span>
+            <span className="text-white/30">Infinite Possibilities.</span>
           </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            From automating repetitive tasks to predicting your next quarter revenue—
-            our AI agents handle it all while you focus on growth.
-          </p>
         </motion.div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[minmax(250px,auto)]">
-          {FEATURES.map((feature, index) => (
-            <FeatureCard key={feature.id} feature={feature} index={index} />
-          ))}
+        {/* Split Layout: 3 step cards (left) + Custom hero card (right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8">
+          {/* ── Left Column — 3 step cards with connectors ──── */}
+          <div className="lg:col-span-7 flex flex-col">
+            {STEP_FEATURES.map((feature, i) => (
+              <React.Fragment key={feature.id}>
+                <StepCard feature={feature} index={i} />
+                {i < STEP_FEATURES.length - 1 && <FlowConnector index={i} />}
+              </React.Fragment>
+            ))}
+          </div>
+
+          {/* ── Right Column — Custom Systems with electric border ── */}
+          <div className="lg:col-span-5 lg:self-start lg:sticky lg:top-24">
+            <Link href="/services/custom-systems" className="block w-full">
+              <motion.div
+                id="custom-systems"
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ delay: 0.2, duration: 0.7 }}
+                className="w-full scroll-mt-32 cursor-pointer"
+                onMouseEnter={() => setIsCustomHovered(true)}
+                onMouseLeave={() => setIsCustomHovered(false)}
+              >
+                <ElectricBorder
+                  color="#0EA5E9"
+                  speed={0.8}
+                  chaos={0.08}
+                  borderRadius={4}
+                  className=""
+                >
+                  <div
+                    className={`
+                    relative p-6 sm:p-8 md:p-12
+                    bg-gradient-to-br from-white/[0.04] via-transparent to-white/[0.02]
+                    transition-all duration-700
+                    ${isCustomHovered ? 'bg-white/[0.06]' : ''}
+                  `}
+                  >
+                    {/* Refraction glow */}
+                    <div
+                      className={`
+                      absolute -top-2 -right-2 w-48 h-48 rounded-full blur-[80px]
+                      transition-opacity duration-700
+                      ${isCustomHovered ? 'opacity-50' : 'opacity-15'}
+                    `}
+                      style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.2), transparent 70%)' }}
+                    />
+
+                    {/* Content */}
+                    <div className="relative z-10 h-full flex flex-col justify-between">
+                      <div>
+                        {/* Label */}
+                        <div className="flex items-center gap-3 mb-6">
+                          <span className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-accent/40 text-accent uppercase tracking-wider">
+                            Custom Build
+                          </span>
+                          <span className="font-mono text-xs text-white/25 uppercase tracking-wider">
+                            {CUSTOM_FEATURE.title}
+                          </span>
+                        </div>
+
+                        {/* Benefit */}
+                        <motion.h4
+                          className="font-bold text-white text-2xl md:text-3xl lg:text-4xl mb-6 tracking-tight max-w-lg"
+                          animate={isCustomHovered ? { x: 6 } : { x: 0 }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                        >
+                          {CUSTOM_FEATURE.benefit}
+                        </motion.h4>
+
+                        {/* Description */}
+                        <p className="text-sm md:text-base text-white/40 leading-relaxed max-w-lg" style={{ transition: 'color 0.5s' }}>
+                          {CUSTOM_FEATURE.description}
+                        </p>
+
+                        {/* Feature bullets */}
+                        <div className="grid grid-cols-2 gap-3 mt-8">
+                          {['CRM Integrations', 'Internal Dashboards', 'Multi-Step Pipelines', 'Notification Engines'].map((item, i) => (
+                            <motion.div
+                              key={item}
+                              initial={{ opacity: 0, y: 10 }}
+                              whileInView={{ opacity: 1, y: 0 }}
+                              viewport={{ once: true }}
+                              transition={{ delay: 0.4 + i * 0.1 }}
+                              className="flex items-center gap-2"
+                            >
+                              <div className="w-1 h-1 rounded-full bg-accent/60" />
+                              <span className="font-mono text-xs text-white/50">{item}</span>
+                            </motion.div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Bottom — metric + arrow */}
+                      <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/[0.06]" style={{ transition: 'border-color 0.5s' }}>
+                        <span className="font-mono text-xs text-accent/50">
+                          Impact: {CUSTOM_FEATURE.metric}
+                        </span>
+                        <motion.div
+                          animate={isCustomHovered ? { x: 4, y: -4, scale: 1.15 } : { x: 0, y: 0, scale: 1 }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                        >
+                          <ArrowUpRight
+                            size={18}
+                            className="text-white/15 transition-colors duration-500"
+                            style={{ color: isCustomHovered ? 'var(--accent)' : undefined }}
+                          />
+                        </motion.div>
+                      </div>
+                    </div>
+                  </div>
+                </ElectricBorder>
+              </motion.div>
+            </Link>
+          </div>
         </div>
 
-        {/* Bottom CTA */}
+        {/* SEE ROI arrow CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-16 text-center"
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="flex flex-col items-center mt-16 gap-2"
         >
-          <p className="text-gray-400 mb-6">Ready to see it in action?</p>
-          <motion.button
-            className="
-              inline-flex items-center gap-3 px-8 py-4
-              bg-white text-black font-semibold rounded-full
-              hover:bg-cyan-400 hover:shadow-[0_0_40px_rgba(0,245,255,0.4)]
-              transition-all duration-300
-            "
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <span className="font-mono text-xs text-accent uppercase tracking-[0.3em]">
+            See ROI
+          </span>
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <Play size={20} fill="currentColor" />
-            Watch Demo
-          </motion.button>
+            <ChevronDown className="w-6 h-6 text-accent/60" />
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 };

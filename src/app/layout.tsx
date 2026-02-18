@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
-import { Inter, IBM_Plex_Mono } from 'next/font/google';
+import { Space_Grotesk, Cinzel } from 'next/font/google';
+import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-space-grotesk',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const cinzel = Cinzel({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-ibm-plex-mono',
-  weight: ['400', '500', '600'],
+  variable: '--font-cinzel',
 });
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description:
       'We\'ve helped 147+ B2B companies automate lead generation, customer support, and workflows.',
     type: 'website',
-    url: 'https://nexus-automation.com',
+    url: 'https://sheluvspaco.com',
     siteName: 'Nexus Automation',
     images: [
       {
@@ -61,19 +61,50 @@ export const metadata: Metadata = {
   },
 };
 
+import { MousePositionProvider } from '@/context/MousePositionContext';
+import Grainient from '@/components/visual/Grainient';
+import { NoiseOverlay } from '@/components/ui/NoiseOverlay';
+import FloatingNav from '@/components/nav/FloatingNav';
+
+
+import Script from 'next/script';
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${GeistMono.variable} ${cinzel.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" />
         <meta name="theme-color" content="#000000" />
       </head>
-      <body className="font-sans antialiased bg-black text-white">
-        {children}
+      <body className="font-sans antialiased bg-background text-foreground">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-MJDMSSVJNS"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-MJDMSSVJNS');
+          `}
+        </Script>
+
+        <MousePositionProvider>
+          <div className="fixed inset-0 z-[-1] pointer-events-none">
+            <Grainient />
+          </div>
+
+          <FloatingNav />
+          {children}
+
+          <NoiseOverlay />
+        </MousePositionProvider>
       </body>
     </html>
   );

@@ -230,7 +230,7 @@ const HeroWithData: React.FC<HeroWithDataProps> = ({
     }
 
     // Navigate to booking
-    window.location.href = '/book-call';
+    window.location.href = '/contact';
   };
 
   const handleSecondaryCTA = () => {

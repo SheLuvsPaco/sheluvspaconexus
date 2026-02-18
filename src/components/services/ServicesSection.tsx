@@ -74,7 +74,7 @@ const SERVICES = [
     description: 'AI forecasts revenue, identifies at-risk clients, and surfaces opportunities before your competition sees them.',
     icon: BarChart3,
     category: 'intelligence',
-    color: 'green',
+    color: 'sky',
     size: 'small',
   },
   {
@@ -83,7 +83,7 @@ const SERVICES = [
     description: 'Complete revenue engine automation. From lead attribution to forecasting, our AI orchestrates your entire go-to-market motion.',
     icon: TrendingUp,
     category: 'intelligence',
-    color: 'emerald',
+    color: 'sky',
     size: 'wide',
     stats: { value: '2.3x', label: 'ROI Average' },
   },
@@ -131,19 +131,12 @@ const COLOR_STYLES = {
     icon: 'text-yellow-400',
     stat: 'text-yellow-300',
   },
-  green: {
-    gradient: 'from-green-500/20 to-emerald-500/20',
-    border: 'border-green-500/30',
-    glow: 'shadow-green-500/20',
-    icon: 'text-green-400',
-    stat: 'text-green-300',
-  },
-  emerald: {
-    gradient: 'from-emerald-500/20 to-teal-500/20',
-    border: 'border-emerald-500/30',
-    glow: 'shadow-emerald-500/20',
-    icon: 'text-emerald-400',
-    stat: 'text-emerald-300',
+  sky: {
+    gradient: 'from-sky-500/20 to-blue-500/20',
+    border: 'border-sky-500/30',
+    glow: 'shadow-sky-500/20',
+    icon: 'text-sky-400',
+    stat: 'text-sky-300',
   },
 } as const;
 
@@ -297,8 +290,8 @@ const HolographicCard: React.FC<ServiceCardProps> = ({ service, index }) => {
             shouldReduceMotion
               ? {}
               : {
-                  rotate: isHovered ? [0, -5, 5, -5, 0] : 0,
-                }
+                rotate: isHovered ? [0, -5, 5, -5, 0] : 0,
+              }
           }
           transition={{ duration: 0.5 }}
         >
@@ -330,8 +323,8 @@ const HolographicCard: React.FC<ServiceCardProps> = ({ service, index }) => {
                 shouldReduceMotion
                   ? {}
                   : {
-                      x: isHovered ? 5 : 0,
-                    }
+                    x: isHovered ? 5 : 0,
+                  }
               }
               transition={{ duration: 0.3 }}
             >
@@ -346,8 +339,8 @@ const HolographicCard: React.FC<ServiceCardProps> = ({ service, index }) => {
               shouldReduceMotion
                 ? {}
                 : {
-                    x: isHovered ? 5 : 0,
-                  }
+                  x: isHovered ? 5 : 0,
+                }
             }
             transition={{ duration: 0.3 }}
           >
@@ -440,8 +433,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ className }) =
               shouldReduceMotion
                 ? {}
                 : {
-                    opacity: [0.5, 1, 0.5],
-                  }
+                  opacity: [0.5, 1, 0.5],
+                }
             }
             transition={{ duration: 2, repeat: Infinity }}
           >

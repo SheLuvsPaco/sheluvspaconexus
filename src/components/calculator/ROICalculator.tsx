@@ -175,7 +175,22 @@ const SliderInput: React.FC<SliderInputProps> = ({ input, value, onChange }) => 
 
       <p className="text-xs text-gray-500">{input.helper}</p>
 
-      <div className="relative">
+      <div className="relative h-2">
+        {/* Progress fill (behind thumb) */}
+        <div
+          className="absolute top-0 left-0 h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 pointer-events-none"
+          style={{ width: `${percentage}%` }}
+          aria-hidden="true"
+        />
+        {/* Track background (behind fill) */}
+        <div className="absolute top-0 left-0 w-full h-full rounded-full bg-white/10" />
+        {/* Fill on top of track background */}
+        <div
+          className="absolute top-0 left-0 h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 pointer-events-none"
+          style={{ width: `${percentage}%` }}
+          aria-hidden="true"
+        />
+        {/* Input on top of everything */}
         <input
           type="range"
           id={input.id}
@@ -185,8 +200,7 @@ const SliderInput: React.FC<SliderInputProps> = ({ input, value, onChange }) => 
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
           className={cn(
-            'w-full h-2 rounded-full appearance-none cursor-pointer',
-            'bg-white/10',
+            'absolute top-0 left-0 w-full h-full appearance-none cursor-pointer bg-transparent z-10',
             '[&::-webkit-slider-thumb]:appearance-none',
             '[&::-webkit-slider-thumb]:w-5',
             '[&::-webkit-slider-thumb]:h-5',
@@ -197,21 +211,17 @@ const SliderInput: React.FC<SliderInputProps> = ({ input, value, onChange }) => 
             '[&::-webkit-slider-thumb]:active:cursor-grabbing',
             '[&::-webkit-slider-thumb]:transition-transform',
             '[&::-webkit-slider-thumb]:hover:scale-110',
+            '[&::-webkit-slider-runnable-track]:bg-transparent',
             '[&::-moz-range-thumb]:w-5',
             '[&::-moz-range-thumb]:h-5',
             '[&::-moz-range-thumb]:rounded-full',
             '[&::-moz-range-thumb]:bg-cyan-400',
             '[&::-moz-range-thumb]:border-0',
             '[&::-moz-range-thumb]:cursor-grab',
+            '[&::-moz-range-track]:bg-transparent',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black'
           )}
           aria-label={`${input.label}: ${value}`}
-        />
-        {/* Progress fill */}
-        <div
-          className="absolute top-0 left-0 h-2 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 pointer-events-none"
-          style={{ width: `${percentage}%` }}
-          aria-hidden="true"
         />
       </div>
     </div>
@@ -273,7 +283,7 @@ const ResultCard: React.FC<ResultCardProps> = ({
           <p className="text-sm text-gray-400 mb-1">{label}</p>
           <p
             className={cn(
-              'text-2xl md:text-3xl font-bold',
+              'text-xl sm:text-2xl md:text-3xl font-bold',
               variant === 'loss' ? 'text-red-400' : 'text-emerald-400'
             )}
             style={{ fontVariantNumeric: 'tabular-nums' }}
@@ -358,7 +368,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
         />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -374,7 +384,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
 
           <h2
             id="calculator-heading"
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
             style={{ textWrap: 'balance' } as React.CSSProperties}
           >
             How Much Is Manual Work{' '}
@@ -398,7 +408,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
             viewport={{ once: true }}
             transition={{ duration: shouldReduceMotion ? 0.01 : 0.6, delay: 0.1 }}
             className={cn(
-              'p-6 md:p-8 rounded-2xl',
+              'p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl',
               'bg-gradient-to-br from-white/10 to-white/5',
               'backdrop-blur-xl border border-white/10'
             )}
@@ -446,7 +456,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
                   type="button"
                   onClick={() => setViewMode('loss')}
                   className={cn(
-                    'flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-colors duration-300',
+                    'flex-1 py-2.5 sm:py-3 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-300',
                     viewMode === 'loss'
                       ? 'bg-red-500/20 text-red-400'
                       : 'text-gray-400 hover:text-white'
@@ -459,7 +469,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
                   type="button"
                   onClick={() => setViewMode('gain')}
                   className={cn(
-                    'flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-colors duration-300',
+                    'flex-1 py-2.5 sm:py-3 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-300',
                     viewMode === 'gain'
                       ? 'bg-emerald-500/20 text-emerald-400'
                       : 'text-gray-400 hover:text-white'
@@ -608,6 +618,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
 
                     <motion.button
                       type="button"
+                      onClick={() => window.location.href = '/contact'}
                       className={cn(
                         'w-full py-4 px-6 rounded-xl',
                         'bg-white text-black font-bold text-lg',
@@ -621,7 +632,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ className }) => {
                       aria-label="Get your custom automation plan"
                     >
                       <Calendar size={20} aria-hidden="true" />
-                      Get My Custom Automation Plan
+                      Schedule A Free Audit
                     </motion.button>
 
                     <p className="text-center text-xs text-gray-500">
