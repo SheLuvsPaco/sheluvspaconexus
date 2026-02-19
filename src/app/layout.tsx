@@ -64,6 +64,7 @@ export const metadata: Metadata = {
 import { MousePositionProvider } from '@/context/MousePositionContext';
 import Grainient from '@/components/visual/Grainient';
 import { NoiseOverlay } from '@/components/ui/NoiseOverlay';
+import { ToastProvider } from '@/components/ui/Toast';
 import FloatingNav from '@/components/nav/FloatingNav';
 
 
@@ -100,14 +101,16 @@ export default function RootLayout({
         </Script>
 
         <MousePositionProvider>
-          <div className="fixed inset-0 z-[-1] pointer-events-none">
-            <Grainient />
-          </div>
+          <ToastProvider>
+            <div className="fixed inset-0 z-[-1] pointer-events-none">
+              <Grainient />
+            </div>
 
-          <FloatingNav />
-          {children}
+            <FloatingNav />
+            {children}
 
-          <NoiseOverlay />
+            <NoiseOverlay />
+          </ToastProvider>
         </MousePositionProvider>
       </body>
     </html>

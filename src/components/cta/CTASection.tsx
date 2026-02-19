@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Sparkles, CheckCircle2, Shield, Clock, Zap } from 'lucide-react';
+import { Send, Sparkles, CheckCircle2, Shield, Clock, Zap, Loader2 } from 'lucide-react';
 import { AmbientGlow, GlowBlob } from '@/components/ui/AmbientGlow';
+import { useToast } from '@/components/ui/Toast';
 
 const CTA_BLOBS: GlowBlob[] = [
   {
@@ -127,17 +128,45 @@ const FormField: React.FC<{
 
 /* ── Main CTA Form Section ─────────────────────────────────── */
 export const CTASection: React.FC = () => {
+  /* ── Form Logic ───────────────────────────────────────────── */
   const [form, setForm] = useState({
     name: '',
     email: '',
     industry: '',
     problem: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const { addToast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus('loading');
+
+    try {
+      const response = await fetch('https://pacoautomation.com/webhook/5c369cc4-8900-42f9-a589-7d9451295ce9', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+
+      if (!response.ok) throw new Error('Submission failed');
+
+      setStatus('success');
+      addToast({
+        title: 'Application Received',
+        description: 'We have received your details. Expect a blueprint within 24 hours.',
+        type: 'success',
+      });
+      setForm({ name: '', email: '', industry: '', problem: '' });
+    } catch (error) {
+      console.error('Webhook error:', error);
+      setStatus('error');
+      addToast({
+        title: 'Submission Failed',
+        description: 'Please try again or email us directly at hello@sheluvspaco.com',
+        type: 'error',
+      });
+    }
   };
 
   const isValid = form.name && form.email && form.industry && form.problem;
@@ -230,7 +259,7 @@ export const CTASection: React.FC = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <AnimatePresence mode="wait">
-              {!submitted ? (
+              {status !== 'success' ? (
                 <motion.form
                   key="form"
                   initial={{ opacity: 1 }}
@@ -302,22 +331,26 @@ export const CTASection: React.FC = () => {
                     {/* Submit button */}
                     <motion.button
                       type="submit"
-                      disabled={!isValid}
+                      disabled={!isValid || status === 'loading'}
                       className={`
                         relative w-full mt-8 py-4 px-6 rounded-xl
                         font-semibold text-sm uppercase tracking-wider
                         flex items-center justify-center gap-3
                         transition-all duration-500 cursor-pointer
-                        ${isValid
+                        ${isValid && status !== 'loading'
                           ? 'bg-accent text-black hover:shadow-[0_0_40px_rgba(14,165,233,0.25)] hover:brightness-110'
                           : 'bg-white/10 text-white/30 cursor-not-allowed'
                         }
                       `}
-                      whileHover={isValid ? { scale: 1.01 } : {}}
-                      whileTap={isValid ? { scale: 0.98 } : {}}
+                      whileHover={isValid && status !== 'loading' ? { scale: 1.01 } : {}}
+                      whileTap={isValid && status !== 'loading' ? { scale: 0.98 } : {}}
                     >
-                      <Send size={16} />
-                      Get My Free Blueprint
+                      {status === 'loading' ? (
+                        <Loader2 size={16} className="animate-spin" />
+                      ) : (
+                        <Send size={16} />
+                      )}
+                      {status === 'loading' ? 'Sending Blueprint...' : 'Get My Free Blueprint'}
                     </motion.button>
 
                     {/* Privacy */}

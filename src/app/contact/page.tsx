@@ -1,11 +1,24 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowLeft, Mail, Clock, Calendar } from 'lucide-react';
+import { ArrowLeft, Mail, Clock, Calendar } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ContactPage() {
+    useEffect(() => {
+        (function (C: any, A: string, L: string) { let p = function (a: any, ar: any) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api: any = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+        (window as any).Cal("init", "30min", { origin: "https://app.cal.com" });
+
+        (window as any).Cal.ns["30min"]("inline", {
+            elementOrSelector: "#my-cal-inline-30min",
+            config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true" },
+            calLink: "пламен-илиев-w6e7eo/30min",
+        });
+
+        (window as any).Cal.ns["30min"]("ui", { "hideEventTypeDetails": false, "layout": "month_view" });
+    }, []);
+
     return (
         <main className="relative min-h-screen bg-[#030014] overflow-hidden selection:bg-accent/30">
             {/* Home Button */}
@@ -109,36 +122,9 @@ export default function ContactPage() {
                                 <span className="text-[10px] font-mono text-white/20">Free • 30 min</span>
                             </div>
 
-                            {/* Calendar placeholder — replace the URL below with your actual Calendly/Cal.com link */}
-                            <div className="relative w-full" style={{ minHeight: '650px' }}>
-                                {/* 
-                                    REPLACE THIS with your actual calendar embed. Examples:
-                                    
-                                    Calendly:
-                                    <iframe src="https://calendly.com/YOUR-LINK" className="w-full h-full absolute inset-0 border-0" />
-                                    
-                                    Cal.com:
-                                    <iframe src="https://cal.com/YOUR-LINK" className="w-full h-full absolute inset-0 border-0" />
-                                */}
-                                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-5 sm:p-8">
-                                    <div className="p-4 rounded-2xl bg-accent/10 border border-accent/20 mb-6">
-                                        <Calendar size={32} className="text-accent" />
-                                    </div>
-                                    <h3 className="text-2xl font-bold text-white mb-3">Schedule Your Free Call</h3>
-                                    <p className="text-white/40 text-sm max-w-sm mb-8 leading-relaxed">
-                                        Pick a time that works for you. We&apos;ll jump on a call, map your workflows,
-                                        and show you exactly what we can automate.
-                                    </p>
-                                    <a
-                                        href="https://calendly.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="group inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-accent text-black font-bold rounded-full hover:shadow-[0_0_40px_rgba(0,255,136,0.3)] transition-all duration-300 hover:scale-105 text-sm sm:text-base"
-                                    >
-                                        Open Calendar
-                                        <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
-                                    </a>
-                                </div>
+                            {/* Cal.com Embed */}
+                            <div className="relative w-full h-[650px] bg-black/20 rounded-xl overflow-hidden">
+                                <div style={{ width: "100%", height: "100%", overflow: "scroll" }} id="my-cal-inline-30min"></div>
                             </div>
                         </div>
                     </motion.div>
