@@ -260,8 +260,8 @@ export const DeepSpaceEnvironment: React.FC = () => {
         window.removeEventListener('mousemove', handleMouseMove);
         window.removeEventListener('resize', handleResize);
         cancelAnimationFrame(animationFrameId);
-        if (renderer && containerRef.current) {
-          containerRef.current.innerHTML = '';
+        if (renderer && container) {
+          container.innerHTML = '';
         }
       };
     } catch (error) {

@@ -99,6 +99,15 @@ export function ToastProvider({
   const [toasts, setToasts] = useState<Toast[]>([]);
   const timeoutsRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
 
+  const removeToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+    const timeout = timeoutsRef.current.get(id);
+    if (timeout) {
+      clearTimeout(timeout);
+      timeoutsRef.current.delete(id);
+    }
+  }, []);
+
   const addToast = useCallback((options: ToastOptions) => {
     const id = options.id || `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 
@@ -118,16 +127,7 @@ export function ToastProvider({
     }
 
     return id;
-  }, [maxToasts, defaultDuration]);
-
-  const removeToast = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((toast) => toast.id !== id));
-    const timeout = timeoutsRef.current.get(id);
-    if (timeout) {
-      clearTimeout(timeout);
-      timeoutsRef.current.delete(id);
-    }
-  }, []);
+  }, [maxToasts, defaultDuration, removeToast]);
 
   const clearAll = useCallback(() => {
     setToasts([]);

@@ -240,7 +240,7 @@ const TypewriterMessage = ({ content }: { content: string }) => {
     useEffect(() => {
         let index = 0;
         const interval = setInterval(() => {
-            setDisplayedContent((_prev) => content.slice(0, index + 1));
+            setDisplayedContent(() => content.slice(0, index + 1));
             index++;
             if (index > content.length) clearInterval(interval);
         }, 15); // Faster typing speed (15ms)
