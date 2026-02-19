@@ -14,7 +14,7 @@ export default function ContactPage() {
         (window as any).Cal.ns["30min"]("inline", {
             elementOrSelector: "#my-cal-inline-30min",
             config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true" },
-            calLink: "пламен-илиев-w6e7eo/30min",
+            calLink: "sheluvspaco-w6e7eo/30min",
         });
 
         (window as any).Cal.ns["30min"]("ui", { "hideEventTypeDetails": false, "layout": "month_view" });
