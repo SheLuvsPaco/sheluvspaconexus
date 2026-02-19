@@ -185,7 +185,7 @@ const LiveCodeEditor = () => {
     }, []);
 
     return (
-        <div className="font-mono text-xs leading-6 select-none">
+        <div className="font-mono text-[10px] sm:text-xs leading-5 sm:leading-6 select-none overflow-hidden">
             {CODE_LINES.map((line, i) => (
                 <motion.div
                     key={i}
@@ -195,10 +195,13 @@ const LiveCodeEditor = () => {
                         x: i < visibleLines ? 0 : -10,
                     }}
                     transition={{ duration: 0.3 }}
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-1 sm:gap-2 whitespace-nowrap"
                 >
-                    <span className="w-6 text-right text-white/15 text-[10px]">{i + 1}</span>
-                    <span style={{ paddingLeft: `${line.indent * 16}px` }}>
+                    <span className="w-4 sm:w-6 text-right text-white/15 text-[8px] sm:text-[10px]">{i + 1}</span>
+                    <span
+                        style={{ '--indent': line.indent } as React.CSSProperties}
+                        className="pl-[calc(var(--indent)*0.5rem)] sm:pl-[calc(var(--indent)*1rem)]"
+                    >
                         <span className={line.color}>{line.tag}</span>
                         {line.className && <span className="text-green-300"> class={line.className}</span>}
                         {line.className && <span className={line.color}>{'>'}</span>}

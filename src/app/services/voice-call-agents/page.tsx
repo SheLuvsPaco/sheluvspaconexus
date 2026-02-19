@@ -325,16 +325,16 @@ export default function VoiceAgentsPage() {
             {/* ── REALITY CHECK (Problem) ─────────────────────────────────── */}
             <section className="relative py-16 sm:py-32 px-4 sm:px-6">
                 <div className="max-w-5xl mx-auto">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-16 items-center">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-16 items-center">
                         <div>
                             <span className="font-mono text-xs text-red-500 tracking-widest uppercase mb-4 block">
                                 <ScrambleText text="System Failure" />
                             </span>
-                            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8 leading-tight">
+                            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-8 leading-tight">
                                 Your Phone System is a <br />
                                 <span className="text-red-500 italic">Graveyard</span> of Opportunity.
                             </h2>
-                            <p className="text-white/50 text-lg leading-relaxed mb-8">
+                            <p className="text-white/50 text-lg leading-relaxed mb-6 sm:mb-8">
                                 63% of calls go unanswered. 80% of callers hang up on voicemail.
                                 Every missed ring is revenue bleeding out of your business.
                                 Humans can&apos;t scale. They sleep, they eat, they burn out.

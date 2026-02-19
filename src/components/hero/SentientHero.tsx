@@ -142,7 +142,7 @@ export default function SentientHero() {
                             value={inputValue}
                             onChange={(e) => setInputValue(e.target.value)}
                             placeholder="Ask the AI to optimize your business..."
-                            className="flex-1 bg-transparent border-none outline-none text-white font-mono placeholder:text-white/30 h-10 w-full"
+                            className="flex-1 bg-transparent border-none outline-none text-xs sm:text-base text-white font-mono placeholder:text-white/30 h-10 w-full"
                             autoComplete="off"
                         />
 

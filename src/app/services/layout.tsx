@@ -29,7 +29,7 @@ export default function ServicesLayout({
                     {/* Back link */}
                     <Link
                         href="/"
-                        className="pointer-events-auto flex items-center gap-2 text-xs font-mono text-white/50 hover:text-accent transition-colors duration-300 group"
+                        className="pointer-events-auto hidden sm:flex items-center gap-2 text-xs font-mono text-white/50 hover:text-accent transition-colors duration-300 group"
                     >
                         <ArrowLeft
                             size={14}
